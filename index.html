@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas Administrativas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-layer-group"></i> TaskAdmin
+        </div>
+        
+        <div class="formulario-tarea">
+            <h3>Nueva Tarea</h3>
+            <form id="form-tarea">
+                <input type="text" id="titulo" placeholder="Título de la tarea" required>
+                <textarea id="descripcion" placeholder="Breve descripción..." rows="2"></textarea>
+                
+                <div class="fila-inputs">
+                    <select id="prioridad" required>
+                        <option value="baja">🟢 Prioridad Baja</option>
+                        <option value="media">🟠 Prioridad Media</option>
+                        <option value="alta">🔴 Prioridad Alta</option>
+                    </select>
+                    <input type="date" id="fecha" required>
+                </div>
+                
+                <select id="estado" required>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="progreso">En Progreso</option>
+                    <option value="completada">Completada</option>
+                </select>
+
+                <button type="submit" id="btn-guardar"><i class="fas fa-plus"></i> Crear Tarea</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="contenido-principal">
+        
+        <header class="topbar">
+            <div class="buscador">
+                <i class="fas fa-search"></i>
+                <input type="text" id="input-buscador" placeholder="Buscar tareas por título o descripción...">
+            </div>
+            
+            <div class="perfil-usuario">
+                <div class="info-perfil">
+                    <span class="nombre">Gonzalo Leiba</span>
+                    <span class="rol">Administración y Operaciones</span>
+                </div>
+                <div class="avatar">GL</div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <div class="tarjeta-metrica">
+                <div class="icono-metrica"><i class="fas fa-tasks"></i></div>
+                <div class="datos-metrica">
+                    <h4>Total</h4>
+                    <p id="metrica-total">0</p>
+                </div>
+            </div>
+            <div class="tarjeta-metrica gris">
+                <div class="icono-metrica"><i class="fas fa-clock"></i></div>
+                <div class="datos-metrica">
+                    <h4>Pendientes</h4>
+                    <p id="metrica-pendientes">0</p>
+                </div>
+            </div>
+            <div class="tarjeta-metrica azul">
+                <div class="icono-metrica"><i class="fas fa-spinner fa-spin"></i></div>
+                <div class="datos-metrica">
+                    <h4>En Progreso</h4>
+                    <p id="metrica-progreso">0</p>
+                </div>
+            </div>
+            <div class="tarjeta-metrica verde">
+                <div class="icono-metrica"><i class="fas fa-check-circle"></i></div>
+                <div class="datos-metrica">
+                    <h4>Completadas</h4>
+                    <p id="metrica-completadas">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tablero">
+            <div class="columna" id="col-pendiente">
+                <h2 class="titulo-columna bg-gris">Pendientes <span class="contador" id="cont-pendiente">0</span></h2>
+                <div class="contenedor-tarjetas" id="zona-pendiente"></div>
+            </div>
+            
+            <div class="columna" id="col-progreso">
+                <h2 class="titulo-columna bg-azul">En Progreso <span class="contador" id="cont-progreso">0</span></h2>
+                <div class="contenedor-tarjetas" id="zona-progreso"></div>
+            </div>
+
+            <div class="columna" id="col-completada">
+                <h2 class="titulo-columna bg-verde">Completadas <span class="contador" id="cont-completada">0</span></h2>
+                <div class="contenedor-tarjetas" id="zona-completada"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
